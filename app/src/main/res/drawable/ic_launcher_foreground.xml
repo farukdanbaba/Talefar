@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Simple open-book placeholder icon. Final branding comes in Phase 2. -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,38 C46,32 36,31 30,32 L30,72 C36,71 46,72 54,78 Z" />
+    <path
+        android:fillColor="#F4C95D"
+        android:pathData="M54,38 C62,32 72,31 78,32 L78,72 C72,71 62,72 54,78 Z" />
+</vector>
