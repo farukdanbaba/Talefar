@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Unpack project zip (first run only)
+      - name: Unpack project zip (only when a zip is present)
         run: |
           if [ -f talefar-project.zip ]; then
             unzip -o talefar-project.zip
@@ -19,7 +19,7 @@ jobs:
             git config user.name "github-actions"
             git config user.email "github-actions@users.noreply.github.com"
             git add -A
-            git commit -m "Add Talefar project foundation"
+            git commit -m "Update Talefar project files"
             git push
           fi
       - uses: actions/setup-java@v4
@@ -29,7 +29,22 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 8.14.3
-      - run: gradle assembleDebug --stacktrace
+      - name: Generate Gradle wrapper (only if missing)
+        run: |
+          if [ ! -f gradlew ]; then
+            gradle wrapper --gradle-version 8.14.3
+            git config user.name "github-actions"
+            git config user.email "github-actions@users.noreply.github.com"
+            git add gradlew gradlew.bat gradle/wrapper
+            git commit -m "Add Gradle wrapper"
+            git push
+          fi
+      - name: Unit tests
+        run: ./gradlew testDebugUnitTest --stacktrace
+      - name: Debug build
+        run: ./gradlew assembleDebug --stacktrace
+      - name: Release build (R8 shrinking check)
+        run: ./gradlew assembleRelease --stacktrace
       - uses: actions/upload-artifact@v4
         with:
           name: talefar-debug-apk
